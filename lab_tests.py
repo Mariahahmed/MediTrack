@@ -316,6 +316,8 @@ def record_lab_result():
     """Record a finite numeric result for a scheduled test; return True if saved."""
     tests = _load_records(DATASET)
     if tests is None:
+    # Do not interpret laboratory results without clinical review limits.
+    # A recorded result does not indicate that medical review is complete.
         print("Result not recorded. No data was changed.", flush=True)
         return False
 
