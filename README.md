@@ -1,67 +1,72 @@
- MediTrack
- About the Project
+# MediTrack
 
-تطبيق يقوم بمساعدة المرضى الذين يعانون من الامراض المزمنه والصيادلة في المستشفيات والاطباء وهو تطبيق رعاية صحية  مستمرة يستخدمة المرضى في المنزل لمتابعه جداول المواعيد وهكذا المشاكل التي يحاول حلها هي نسيان المصابون بالحالات المزمنه الجرعات الخاصه فيهم والتاخر في الحصول على الوصفات المقرره لهم وتفويت اجراء الفحوصات وتاخير تتبع اعادة صرف الدواء بالنسبة للصيادلة وتاخير في اعادة صرف الدواء والكمية المتبقية  المستخدمون المستهدفون هم ثلاث فئات المرضى الذين لديهم امراض مزمنه والصيادلة والدكاترة والخدمات التي يقدمها هي ادارة المرضى وبياناتهم وادارة الادوية ومواعيدها متابعه كمية الدواء تسجيل الفحوصات المخبرية وارسال مواعدها تنبيهات للمرضى والصيادلة وعرض تقارير البيانات
+## About the Project
 
+MediTrack is a healthcare application that supports people with chronic
+conditions, hospital pharmacists, and doctors. Patients can use it at home to
+keep track of medication schedules and appointments. It aims to help address
+missed doses, delays in obtaining prescribed medications, missed laboratory
+tests, and difficulties tracking medication refills and remaining supplies.
 
-: البرنامج او البيئة المستخدمة هي 
- 
- GitHub Codespaces – بيئة التطوير.
-GitHub Copilot – مساعد برمجي في تطوير الكود.
-Python – لغة البرمجة.
-Visual Studio Code (VS Code) – محرر الأكواد.
-Git & GitHub – لرفع الشغل
-CSV Files – تخزين بيانات التطبيق.
+The application is intended for three groups: patients with chronic
+conditions, pharmacists, and doctors. Its features include patient and
+medication management, medication schedule and quantity tracking, laboratory
+test registration and scheduling, notifications and reminders for patients
+and pharmacists, and data reports.
 
-(Python console application) اللغة المستخدمة 
+## Development Environment
 
-(python -u main.py) الامر الخاص بتشغيل البرنامج في الترمنل
+- GitHub Codespaces — development environment.
+- GitHub Copilot — coding assistant.
+- Python — programming language.
+- Visual Studio Code (VS Code) — code editor.
+- Git & GitHub — version control and collaboration.
+- CSV files — application data storage.
 
+## Application
 
-: مفاهيم Python المستخدمة
+- Type: Python console application
+- Run from the terminal:
 
-1. Variables and Data Types  
-لتخزين بيانات المريض والجرعات وحاله التذكير
-2. strings and String Methods 
-للتعامل مع النصوص من حيث توحيد الاحرف والتصحيح 
-3. Conditional Statements (if / elif / else)
-  الشروط واتخاذ القرار لتحديد كمية الدواء او موعد الفحص 
-  
- 4.  Loops (for / while)
-   تكرار امر التنفيذ للمرور على القوائم الخاصه بالمرضى وكذلك الادوية ومن 
-  اجل ابقاء القائمة الرئيسية مفتوحة حتى يختار المستخدم او يضغط على خروج او انهاء 
- 5.  Lists and Dictionaries 
-  القوائم تم عملها من اجل تجميع سجلات المرضى او الادوية 
- 6.  Functions
-   الدوال الخاصة لاضافه وحذف وتحديث وعرض تحقق من البيانات وحفظ السجلات 
-  7.  Exception Handling (try / except) 
-   معالجة الاخطاء من اجل منع توقف البرنامج في حال حدث خطا غير متوقع 
-  8.  CSV File Handling 
-   قراءة الملفات لحفظ البيانات الخاصه بالمرضى والادوية او الجرعات 
-  9. Tuples and Sets
-    من اجل البيانات والقيم الفريدة 
-  10. Searching and
-  البحث عن المريض باستخدام الرقم الفريد او اسمه 
-  11. Regular Expressions (Regex)
-  التحقق من صياغة الجرعه 
-  12. Lambda Functions
-  للتحقق من معرف المريض نفسه 
-  13. Decorators
-  لمعالجة الغاء الادخال 
-  14. Modules and Imports
-  ستيراد csv, math, re, storage
+  ```bash
+  python -u main.py
+  ```
 
-  Project Structure:
+## Python Concepts Used
 
-- main.py لتشغيل التطبيق وعرض القوائم وربطها
-- storage.py انشاء ملفات CSV وقراءة البيانات وحفظها
-- patients.py اضافة المرضى
-- medications.py ادارة الادوية 
-- reminders.py  التذكيرات لكن لايتم ارسال اشعارات هاتفيه
-- refills.py ادارة سجلات تعبئة الادوية 
-- lab_tests.py  جدول الفحوصات المخبرية لكنه لايشخص حاله المريض
-- reports.py مسؤول عن إنشاء التقارير وعرض ملخصات بيانات المرضى والأدوية والفحوصات في التطبيق
+1. Variables and data types — Store patient information, medication
+   dosages, and reminder statuses.
+2. Strings and string methods — Normalize and correct text.
+3. Conditional statements (`if` / `elif` / `else`) — Make decisions, such
+   as determining medication quantities or test schedules.
+4. Loops (`for` / `while`) — Iterate through patient and medication
+   records and keep the main menu open until the user exits.
+5. Lists and dictionaries — Group patient and medication records.
+6. Functions — Add, delete, update, and view records; validate input; and
+   save data.
+7. Exception handling (`try` / `except`) — Handle unexpected errors and
+   help prevent the application from stopping unexpectedly.
+8. CSV file handling — Read and save patient, medication, and dosage
+   records.
+9. Tuples and sets — Store collections of values and unique identifiers.
+10. Searching — Find a patient by their unique ID or name.
+11. Regular expressions (regex) — Validate dosage formats.
+12. Lambda functions — Check that a patient ID matches.
+13. Decorators — Handle cancelled input.
+14. Modules and imports — Import modules such as `csv`, `math`, `re`, and
+    `storage`.
 
+## Project Structure
 
-
-  
+- `main.py` — Starts the application, displays menus, and connects menu
+  choices to their actions.
+- `storage.py` — Creates CSV files and reads and saves data.
+- `patients.py` — Manages patient records.
+- `medications.py` — Manages medications.
+- `reminders.py` — Manages medication reminders; it does not send phone
+  notifications.
+- `refills.py` — Manages medication refill records.
+- `lab_tests.py` — Schedules laboratory tests; it does not diagnose medical
+  conditions.
+- `reports.py` — Generates reports and summaries of patient, medication, and
+  laboratory test data.

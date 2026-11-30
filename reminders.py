@@ -386,6 +386,8 @@ def check_due_reminders(now=None):
 
     due_reminders = []
     for reminder in reminders:
+        if (reminder.get("status") or "").strip().casefold() != "pending":
+            continue
         value = (reminder.get("reminder_time") or "").strip()
         if not _valid_time(value):
             print(

@@ -145,6 +145,31 @@ class ReminderManagementTests(unittest.TestCase):
         self.assertEqual(len(records), 2)
         self.assertIn("Reminder ID: 31", output.getvalue())
 
+    def test_view_reminders_handles_empty_list_without_waiting_for_input(self):
+        output = StringIO()
+        with redirect_stdout(output):
+            records = reminders.view_reminders()
+
+        self.assertEqual(records, [])
+        self.assertIn("No reminders found.", output.getvalue())
+
+    def test_view_reminders_includes_completed_records(self):
+        self.write_rows("reminders", [
+            {
+                "reminder_id": "31",
+                "patient_id": "1",
+                "medication_id": "11",
+                "reminder_time": "09:00",
+                "status": "Completed",
+            },
+        ])
+        output = StringIO()
+        with redirect_stdout(output):
+            records = reminders.view_reminders()
+
+        self.assertEqual([row["reminder_id"] for row in records], ["31"])
+        self.assertIn("Status: Completed", output.getvalue())
+
     def test_search_reminder_by_reminder_patient_medication_and_name(self):
         self.add_sample_reminders()
         for query, expected_id in (
@@ -256,6 +281,13 @@ class ReminderManagementTests(unittest.TestCase):
                 "reminder_time": "25:00",
                 "status": "Pending",
             },
+            {
+                "reminder_id": "45",
+                "patient_id": "1",
+                "medication_id": "11",
+                "reminder_time": "11:00",
+                "status": "Completed",
+            },
         ])
         output = StringIO()
         with redirect_stdout(output):
@@ -270,10 +302,12 @@ class ReminderManagementTests(unittest.TestCase):
             "reminders._current_datetime",
             return_value=datetime(2026, 6, 1, 12, 0),
         ):
-            with redirect_stdout(StringIO()):
+            output = StringIO()
+            with redirect_stdout(output):
                 due = reminders.check_due_reminders()
 
         self.assertEqual(due, [])
+        self.assertIn("No reminders are due.", output.getvalue())
 
 
 if __name__ == "__main__":
