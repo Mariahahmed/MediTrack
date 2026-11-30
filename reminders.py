@@ -383,7 +383,9 @@ def check_due_reminders(now=None):
     reminders = _load_records(DATASET)
     if reminders is None:
         return []
-
+    # Include only pending reminders that are due today.
+    # Future reminder times are excluded from the results.
+    # This check does not change the stored reminder status.
     due_reminders = []
     for reminder in reminders:
         if (reminder.get("status") or "").strip().casefold() != "pending":
