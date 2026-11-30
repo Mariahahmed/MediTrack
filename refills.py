@@ -93,6 +93,8 @@ def _print_refill(refill):
 
 def _nonnegative_decimal(value):
     """Return a finite nonnegative Decimal, or None for invalid input."""
+   # Zero is valid because a medication supply may be exhausted.
+   # Reject negative, nonnumeric, and non-finite quantities.
     try:
         number = Decimal(value)
     except (InvalidOperation, TypeError, ValueError):
