@@ -174,6 +174,8 @@ def summarize_lab_tests(lab_test_records):
 
 def build_report():
     """Load all CSV datasets and return a combined report, or None on error."""
+   # Collect all five datasets before building the summary.
+   # Stop if any dataset cannot be read to avoid a partial report.
     datasets = {}
     for name in DATASETS:
         records = _load_records(name)
