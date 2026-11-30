@@ -1,72 +1,73 @@
-# MediTrack
+About the Project:
 
-## About the Project
+MediTrack helps chronic condition patients, hospital pharmacists, and doctors manage medications, track lab tests, appointments, refills, and help avoid delays in obtaining medication, and missing medications.
 
-MediTrack is a healthcare application that supports people with chronic
-conditions, hospital pharmacists, and doctors. Patients can use it at home to
-keep track of medication schedules and appointments. It aims to help address
-missed doses, delays in obtaining prescribed medications, missed laboratory
-tests, and difficulties tracking medication refills and remaining supplies.
+MediTrack helps three groups of users. Patients can set medication schedules and appointments. Pharmacists and doctors can manage patients and medications.
 
-The application is intended for three groups: patients with chronic
-conditions, pharmacists, and doctors. Its features include patient and
-medication management, medication schedule and quantity tracking, laboratory
-test registration and scheduling, notifications and reminders for patients
-and pharmacists, and data reports.
+Development Environment:
 
-## Development Environment
+GitHub Codespaces for the development environment.
 
-- GitHub Codespaces — development environment.
-- GitHub Copilot — coding assistant.
-- Python — programming language.
-- Visual Studio Code (VS Code) — code editor.
-- Git & GitHub — version control and collaboration.
-- CSV files — application data storage.
+GitHub Copilot for coding.
 
-## Application
+Python.
 
-- Type: Python console application
-- Run from the terminal:
+Visual Studio Code for the editor.
 
-  ```bash
-  python -u main.py
-  ```
+Git & GitHub for version control.
 
-## Python Concepts Used
+CSV files for data storage.
 
-1. Variables and data types — Store patient information, medication
-   dosages, and reminder statuses.
-2. Strings and string methods — Normalize and correct text.
-3. Conditional statements (`if` / `elif` / `else`) — Make decisions, such
-   as determining medication quantities or test schedules.
-4. Loops (`for` / `while`) — Iterate through patient and medication
-   records and keep the main menu open until the user exits.
-5. Lists and dictionaries — Group patient and medication records.
-6. Functions — Add, delete, update, and view records; validate input; and
-   save data.
-7. Exception handling (`try` / `except`) — Handle unexpected errors and
-   help prevent the application from stopping unexpectedly.
-8. CSV file handling — Read and save patient, medication, and dosage
-   records.
-9. Tuples and sets — Store collections of values and unique identifiers.
-10. Searching — Find a patient by their unique ID or name.
-11. Regular expressions (regex) — Validate dosage formats.
-12. Lambda functions — Check that a patient ID matches.
-13. Decorators — Handle cancelled input.
-14. Modules and imports — Import modules such as `csv`, `math`, `re`, and
-    `storage`.
+Application:
 
-## Project Structure
+Python console application.
 
-- `main.py` — Starts the application, displays menus, and connects menu
-  choices to their actions.
-- `storage.py` — Creates CSV files and reads and saves data.
-- `patients.py` — Manages patient records.
-- `medications.py` — Manages medications.
-- `reminders.py` — Manages medication reminders; it does not send phone
-  notifications.
-- `refills.py` — Manages medication refill records.
-- `lab_tests.py` — Schedules laboratory tests; it does not diagnose medical
-  conditions.
-- `reports.py` — Generates reports and summaries of patient, medication, and
-  laboratory test data.
+Run in the terminal with: python -u main.py.
+
+Python Concepts Used:
+
+Variables and data types (patient information, dosages, status).
+
+Strings and string methods (for normalizing and correcting).
+
+Conditional statements (if/elif/else).
+
+Loops (for/while).
+
+Lists and dictionaries.
+
+Functions.
+
+Exception handling.
+
+CSV file handling.
+
+Tuples and sets.
+
+Searching.
+
+Regular expressions (regex).
+
+Lambda functions.
+
+Decorators.
+
+Modules and imports.
+
+Project Structure:
+
+main.py - The main entry point, menus, and mapping user actions to commands.
+
+storage.py - Creation, saving, and reading CSV files.
+
+patients.py - Patient records management.
+
+medications.py - Medication management.
+
+reminders.py - Reminders management (medication). It does not send text notifications.
+
+refills.py - Refill management (medication).
+
+lab_tests.py - Laboratory test management. It does not perform diagnosis.
+
+reports.py - Generating reports on patients, medications, and laboratory test data.
